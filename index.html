@@ -55,9 +55,7 @@ body.lowlife #dmg.flash{opacity:1}
 #healflash{inset:0;background:radial-gradient(ellipse at center,transparent 60%,rgba(90,255,200,.4) 100%);opacity:0;transition:opacity .2s}
 #healflash.flash{opacity:1}
 #downmsg{left:50%;top:62%;transform:translateX(-50%);background:rgba(122,16,48,.85);color:#fff;font-weight:900;font-size:17px;padding:10px 20px;border-radius:18px;border:3px solid #ffb7d1;display:none;text-align:center;white-space:nowrap;max-width:96vw}
-#reviveWrap{left:50%;top:calc(62% + 58px);transform:translateX(-50%);width:min(320px,80vw);display:none;text-align:center;color:#fff;font-weight:900;font-size:14px;text-shadow:0 2px 6px rgba(0,0,0,.6)}
-#reviveTrack{height:14px;border-radius:999px;background:rgba(255,255,255,.35);border:2px solid #fff;overflow:hidden;margin-top:4px}
-#reviveFill{height:100%;width:0%;background:linear-gradient(90deg,#7fe3cf,#20bfa5)}
+body.spectating .touch,body.spectating #cross,body.spectating #hint{display:none!important}
 .panel{position:fixed;z-index:10;left:50%;top:50%;transform:translate(-50%,-50%);width:min(460px,calc(100vw - 24px));max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);overflow:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;background:linear-gradient(180deg,rgba(255,255,255,.97),rgba(255,240,247,.95));backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:4px solid #ffd3e4;border-radius:28px;box-shadow:0 18px 50px rgba(110,60,130,.35);padding:28px 20px calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));text-align:center}
 .panel:before{content:"";position:absolute;top:0;left:0;right:0;height:11px;background:linear-gradient(90deg,#ff9ec2,#ffd23f,#7fe3cf,#9fd0ff,#dcc6ff)}
 .panel h1{margin:2px 0 4px;font-size:26px;line-height:1.25;color:#d63d7c}
@@ -79,18 +77,15 @@ body.lowlife #dmg.flash{opacity:1}
 #ended h1{font-size:34px}
 @keyframes panelIn{0%{transform:translate(-50%,-46%) scale(.85);opacity:0}100%{transform:translate(-50%,-50%) scale(1);opacity:1}}
 .selTitle{font-weight:900;color:#b04a7d;margin:12px 0 6px;font-size:15px;text-align:left}
-#bossGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
-#bossGrid button{min-height:46px;border:3px solid #ffd3e4;border-radius:14px;background:#fff;font:inherit;font-size:12px;font-weight:800;color:#4a3550;cursor:pointer;padding:5px 2px;line-height:1.3}
-#bossGrid button .ic{font-size:19px;display:block}
-#bossGrid button.sel{border-color:#f24e8a;background:#ffe3ef;box-shadow:0 3px 0 #c23368}
-#diffRow{display:grid;grid-template-columns:repeat(10,1fr);gap:4px}
-#diffRow button{min-height:42px;border:3px solid #bcd7ff;border-radius:12px;background:#fff;font:inherit;font-size:15px;font-weight:900;color:#4a3550;cursor:pointer;padding:4px 0}
+#diffRow{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+#diffRow button{min-height:52px;border:3px solid #bcd7ff;border-radius:14px;background:#fff;font:inherit;font-size:12.5px;font-weight:900;color:#4a3550;cursor:pointer;padding:5px 2px;line-height:1.3}
+#diffRow button .ic{font-size:20px;display:block}
 #diffRow button.sel{border-color:#2f7ad6;background:#dceeff;box-shadow:0 3px 0 #2f7ad6}
 #diffRow button.hard{border-color:#ffb7d1}
 #diffRow button.hard.sel{border-color:#d62b4f;background:#ffe3ec;box-shadow:0 3px 0 #d62b4f}
 #selInfo{font-weight:800;color:#b04a7d;background:#fff0f6;border:2px dashed #ffb7d1;border-radius:14px;padding:7px 10px;font-size:13px}
-body.guestrole #bossGrid,body.guestrole #diffRow{opacity:.75}
-body.guestrole #bossGrid button,body.guestrole #diffRow button{cursor:default}
+body.guestrole #diffRow{opacity:.75}
+body.guestrole #diffRow button{cursor:default}
 .touch{position:fixed;z-index:6;display:none}
 body.inmatch.touchui .touch{display:block}
 #stick{left:18px;bottom:calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:132px;height:132px;border-radius:50%;background:rgba(255,255,255,.28);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);border:3px solid rgba(255,255,255,.75);box-shadow:0 6px 18px rgba(80,40,100,.25)}
@@ -119,10 +114,7 @@ body.inmatch #endBtn{display:block}
   .bigbtn{min-height:48px;font-size:16px;margin:8px 0 6px;padding:9px}
   .subbtn,.dangerbtn{min-height:42px;font-size:14px;margin:6px 0;padding:7px}
   .selTitle{margin:8px 0 4px;font-size:13px}
-  #bossGrid{grid-template-columns:repeat(4,1fr);gap:5px}
-  #bossGrid button{min-height:40px;font-size:10.5px;padding:3px 1px}
-  #bossGrid button .ic{font-size:16px}
-  #diffRow button{min-height:38px}
+        #diffRow button{min-height:38px}
   #selInfo{font-size:11.5px;padding:5px 8px}
   .lifebox{min-width:104px;padding:5px 9px}.hearts{font-size:16px}
   #status{font-size:11px;max-width:88vw;top:calc(env(safe-area-inset-top,0px) + 202px)}
@@ -132,8 +124,7 @@ body.inmatch #endBtn{display:block}
   #score{font-size:12px;top:calc(env(safe-area-inset-top,0px) + 168px);padding:4px 12px}
   #endBtn{top:calc(env(safe-area-inset-top,0px) + 64px);right:8px;font-size:13px;padding:8px 13px}
   .panel h1{font-size:23px}
-  #bossGrid button{font-size:11px;min-height:44px}
-  #diffRow button{font-size:13px;min-height:40px}
+    #diffRow button{font-size:13px;min-height:40px}
 }
 @media (prefers-reduced-motion:reduce){#bigmsg.pop,#result,.lifebox.low .hearts,body.lowlife #dmg{animation:none}}
 </style>
@@ -155,7 +146,6 @@ body.inmatch #endBtn{display:block}
 <div class="hud" id="hitmark">✕</div>
 <div class="hud" id="bigmsg"></div><div class="hud" id="submsg"></div>
 <div class="hud" id="downmsg"></div>
-<div class="hud" id="reviveWrap"><span id="reviveLabel">たすけています…</span><div id="reviveTrack"><div id="reviveFill"></div></div></div>
 <div class="hud" id="hint">クリックでマウス視点 ／ WASD移動 ／ Shiftダッシュ ／ クリック攻撃 ／ 光る弱点をねらうと2倍ダメージ！</div>
 <button id="endBtn" class="endOpenBtn" type="button">⏹ 終了する</button>
 
@@ -165,13 +155,11 @@ body.inmatch #endBtn{display:block}
 
 <div class="panel" id="lobby">
   <h1>🐰 ふたりでボス対戦 🐱</h1>
-  <p>招待リンクを送って<b>2人協力</b>で大きなボスを倒そう！<br>おたがいライフ<b>5</b>。ダウンしたら近くで助けてね。<br>光る<b>弱点</b>に当てると<b>2倍ダメージ</b>だよ。</p>
+  <p>招待リンクを送って<b>2人協力</b>で大きなボスを倒そう！<br>おたがいライフ<b>5</b>。ダウンしたら<b>復活なし</b>で観戦、<b>2人ともダウンで負け</b>だよ。<br>光る<b>弱点</b>に当てると<b>2倍ダメージ</b>だよ。</p>
   <div id="lobbyMain">
     <p id="lobbyMsg"><b>部屋を作っています…</b></p>
     <button class="bigbtn" id="copyBtn" type="button">🔗 招待リンクをコピー</button>
-    <div class="selTitle">👑 ボスをえらぶ（10種類）</div>
-    <div id="bossGrid"></div>
-    <div class="selTitle">⭐ 難易度（1〜10）</div>
+    <div class="selTitle">⭐ 難易度をえらぶ（1〜10／ボスは難易度ごとに決まるよ）</div>
     <div id="diffRow"></div>
     <p id="selInfo"></p>
     <button class="bigbtn" id="startBtn" type="button">⚔️ ボス戦スタート！</button>
@@ -190,8 +178,8 @@ body.inmatch #endBtn{display:block}
   <h1 id="resultTitle">かち！</h1>
   <p id="resultScore"></p>
   <p id="resultSub"></p>
-  <button class="bigbtn" id="rematchBtn" type="button">もう一回たたかう</button>
-  <button class="subbtn" id="changeBtn" type="button">ボス・難易度を変える</button>
+  <button class="bigbtn" id="rematchBtn" type="button">同じ難易度でもう一回</button>
+  <button class="subbtn" id="changeBtn" type="button">難易度を変えて再戦（選択画面へ）</button>
   <button class="subbtn" id="leaveBtn" type="button">新しい部屋を作る</button>
   <button class="dangerbtn endOpenBtn" type="button">⏹ 終了する</button>
 </div>
@@ -238,7 +226,6 @@ function sThrow(){tone(520,1180,.16,"sine",.09);}
 function sRoar(){tone(180,70,.6,"sawtooth",.16);tone(240,90,.55,"square",.08,.05);tone(120,55,.7,"triangle",.2,.02);}
 function sWarn(){tone(880,880,.12,"square",.1);tone(880,880,.12,"square",.1,.16);}
 function sDown(){tone(660,220,.5,"triangle",.16);}
-function sRevive(){[659,880,1046].forEach(function(f,i){tone(f,f,.22,"sine",.14,i*.1);});}
 function sPhase(){tone(392,784,.35,"sawtooth",.12);tone(784,1175,.4,"sawtooth",.1,.18);}
 function sBoom(vol){
   var ac=audio();if(!ac)return;vol=vol==null?1:vol;
@@ -895,24 +882,35 @@ var BOSSES=[
   body:0xffffff,belly:0xffe3f2,accent:0xff8fb8,ear:0xdcc6ff,proj:0xff9ec2,
   patterns:[["homing",2],["ring",2],["charge",2],["aoe",2],["spread",2],["burst",1]]}
 ];
-/* Difficulty 1..10. Even at 10 every attack is telegraphed and
-   dodgeable (dash + cover + revive), so a careful pair can clear it;
-   at 1 a beginner pair wins. Verified by simulation (see report). */
+/* Difficulty 1..10 determines the boss: each level has its own boss
+   (look + attacks), weakest to strongest. No separate boss selection.
+   DIFF_BOSS[diff] = BOSSES index. selDiff 0 = random difficulty.
+   Balance assumes NO revive (down = spectate, both down = lose):
+   hp multipliers are tuned per tier boss so effective HP rises
+   146 -> 486; attack pace/projectile speed/telegraphs scale too.
+   Simulation (model: skilled pair ~3.5 dps each, see report):
+   difficulty 10 skilled clear ~63%, kill ~71s, ~3.8 hearts left. */
+var DIFF_BOSS=[null,0,3,8,5,1,4,7,2,6,9];
 var DIFFS=[null,
- {hp:.55,atk:1.85,proj:.68,speed:.78,tele:1.35,extra:0,heavy:1,label:"とってもやさしい"},
- {hp:.68,atk:1.4, proj:.79,speed:.85,tele:1.26,extra:0,heavy:1,label:"やさしい"},
- {hp:.82,atk:1.26,proj:.86,speed:.91,tele:1.18,extra:0,heavy:1,label:"ふつうよりやさしい"},
- {hp:.97,atk:1.14,proj:.92,speed:.97,tele:1.1, extra:0,heavy:1,label:"ふつう"},
- {hp:1.14,atk:1.04,proj:.98,speed:1.02,tele:1.03,extra:0,heavy:1,label:"ちょっと手ごわい"},
- {hp:1.34,atk:.97, proj:1.03,speed:1.07,tele:.97,extra:1,heavy:1,label:"手ごわい"},
- {hp:1.56,atk:.9,  proj:1.08,speed:1.12,tele:.92,extra:1,heavy:1,label:"かなり手ごわい"},
- {hp:1.8, atk:.84, proj:1.13,speed:1.17,tele:.88,extra:1,heavy:2,label:"むずかしい"},
- {hp:2.06,atk:.79, proj:1.18,speed:1.22,tele:.84,extra:2,heavy:2,label:"とってもむずかしい"},
- {hp:2.34,atk:.8,  proj:1.18,speed:1.28,tele:.8, extra:2,heavy:2,label:"さいきょう（でもクリア可能！）"}
+ {hp:.62, atk:1.85,proj:.68,speed:.78,tele:1.35,extra:0,heavy:1,label:"とってもやさしい"},
+ {hp:.68, atk:1.45,proj:.78,speed:.85,tele:1.28,extra:0,heavy:1,label:"やさしい"},
+ {hp:.77, atk:1.28,proj:.85,speed:.91,tele:1.20,extra:0,heavy:1,label:"ふつうよりやさしい"},
+ {hp:.85, atk:1.16,proj:.91,speed:.97,tele:1.12,extra:0,heavy:1,label:"ふつう"},
+ {hp:.95, atk:1.06,proj:.97,speed:1.02,tele:1.05,extra:0,heavy:1,label:"ちょっと手ごわい"},
+ {hp:1.28,atk:1.02,proj:.99,speed:1.04,tele:1.02,extra:0,heavy:1,label:"手ごわい"},
+ {hp:1.26,atk:.94, proj:1.03,speed:1.09,tele:.96,extra:1,heavy:1,label:"かなり手ごわい"},
+ {hp:1.45,atk:.90, proj:1.07,speed:1.13,tele:.92,extra:1,heavy:1,label:"むずかしい"},
+ {hp:1.98,atk:.85, proj:1.12,speed:1.18,tele:.86,extra:1,heavy:1,label:"とってもむずかしい"},
+ {hp:1.62,atk:.86, proj:1.12,speed:1.20,tele:.86,extra:2,heavy:2,label:"さいきょう（でもクリア可能！）"}
 ];
-var selBoss=-1;   // -1 = random, 0..9 = BOSSES index (host picks)
-var selDiff=3;    // 1..10 (host picks)
-var curBossIdx=0,curDiff=3;
+var selDiff=3;    // 0 = random, 1..10 = difficulty (= boss), host picks
+var curBossIdx=DIFF_BOSS[3],curDiff=3;
+function bossIdxForDiff(d){return DIFF_BOSS[clamp(d,1,10)];}
+var ATK_NAMES={spread:"扇形ショット",homing:"追尾弾",ring:"全方位弾",
+  aoe:"範囲どっかん（地面の円）",charge:"突進",burst:"連射"};
+function bossAtkList(cfg){
+  return cfg.patterns.map(function(p){return ATK_NAMES[p[0]]||p[0];}).join("・");
+}
 function bossCfg(){return BOSSES[curBossIdx];}
 function diffCfg(){return DIFFS[curDiff];}
 
@@ -1116,8 +1114,8 @@ var boss={pos:new THREE.Vector3(0,0,-4),yaw:0,hp:1,maxhp:1,phase:1,state:"idle",
   atkTimer:2,teleT:0,teleKind:"",chargeDir:new THREE.Vector3(0,0,1),chargeT:0,
   targetWho:"host",hitT:0,flashT:0,mesh:null,netX:0,netZ:-4,netYaw:0,seq:0,
   strafeDir:1,strafeT:0,deadT:0,lastPhase:1};
-var revive={who:null,t:0,need:2.5};
 var invulnUntil={host:0,guest:0};
+var specPos=null; // spectate camera position while down (no revive)
 var endAcked=false,lastEndSentAt=0,endResult=null;
 function myWho(){return role==="host"?"host":"guest";}
 function foeWho(){return role==="host"?"guest":"host";}
@@ -1135,7 +1133,7 @@ function resetPositions(){
   bullets.forEach(function(b){scene.remove(b.mesh);scene.remove(b.trail);});bullets=[];
   clearEnemyFx();
   spears=[];seenShots={};lastShotAtBy={host:0,guest:0};
-  revive={who:null,t:0,need:2.5};invulnUntil={host:0,guest:0};
+  invulnUntil={host:0,guest:0};specPos=null;
   updateHearts();updateDownUI();
 }
 function clearEnemyFx(){
@@ -1181,45 +1179,38 @@ function bigMsg(t,sub,ms){
 }
 function updateDownUI(){
   var d=$("downmsg");
+  var spectating=(state==="playing"&&me.down&&!solo&&!foe.down);
+  document.body.classList.toggle("spectating",spectating);
   if(state==="playing"&&me.down){
-    d.textContent=solo?"ダウンしてしまった…":"💤 ダウン！あいてに助けてもらおう";
+    d.textContent=solo?"ダウンしてしまった…":"💤 ダウン！復活なし…観戦中、あいてを応援しよう";
     d.style.display="block";
   }else if(state==="playing"&&foe.down&&!solo){
-    d.textContent="💤 あいてがダウン！近くに行って助けよう";
+    d.textContent="💤 あいてがダウン（復活なし）！ひとりで倒そう";
     d.style.display="block";
   }else d.style.display="none";
-  var rw=$("reviveWrap");
-  if(state==="playing"&&revive.who&&revive.t>0){
-    rw.style.display="block";
-    $("reviveLabel").textContent=(revive.who===myWho())?"あいてが助けてくれています…":"たすけています…そのまま近くにいて！";
-    $("reviveFill").style.width=clamp(revive.t/revive.need*100,0,100)+"%";
-  }else rw.style.display="none";
 }
 updateHearts();updateScore();
 
-/* ============ selection UI (host picks, guest sees the same) ============ */
+/* ============ selection UI: difficulty only (boss is fixed per level).
+   Host picks, guest sees the same via "config" sync. ============ */
+var DIFF_SHORT=[null,"スライム","ゆきだるま","きのこ","タコ","クマ",
+  "かぼちゃ","ペンギン","ドラゴン","キツネ","ユニコーン"];
 function buildSelectionUI(){
-  var grid=$("bossGrid");grid.innerHTML="";
+  var row=$("diffRow");row.innerHTML="";
   var rnd=document.createElement("button");rnd.type="button";
   rnd.innerHTML='<span class="ic">🎲</span>ランダム';
-  rnd.dataset.boss="-1";
-  rnd.addEventListener("click",function(){pickBossSel(-1);});
-  grid.appendChild(rnd);
-  BOSSES.forEach(function(b,i){
-    var btn=document.createElement("button");btn.type="button";
-    btn.innerHTML='<span class="ic">'+b.icon+'</span>'+b.name.replace(/^(ぷるぷる|もふもふ|ほしぞら|ゆきだるま|かぼちゃ|うみべ|さくら|ロボット|きのこ|にじいろ)/,"");
-    btn.title=b.name;
-    btn.dataset.boss=String(i);
-    btn.addEventListener("click",function(){pickBossSel(i);});
-    grid.appendChild(btn);
-  });
-  var row=$("diffRow");row.innerHTML="";
+  rnd.dataset.diff="0";
+  rnd.title="難易度ランダム（ボスもランダム）";
+  rnd.addEventListener("click",function(){pickDiffSel(0);});
+  row.appendChild(rnd);
   for(var d=1;d<=10;d++){
     (function(d){
+      var b=BOSSES[bossIdxForDiff(d)];
       var btn=document.createElement("button");btn.type="button";
-      btn.textContent=String(d);
+      btn.innerHTML='<span class="ic">'+b.icon+'</span>'+d+' '+DIFF_SHORT[d];
       if(d>=8)btn.className="hard";
       btn.dataset.diff=String(d);
+      btn.title="難易度"+d+"："+b.name;
       btn.addEventListener("click",function(){pickDiffSel(d);});
       row.appendChild(btn);
     })(d);
@@ -1227,34 +1218,26 @@ function buildSelectionUI(){
   refreshSelectionUI();
 }
 function refreshSelectionUI(){
-  var grid=$("bossGrid");
-  for(var i=0;i<grid.children.length;i++)
-    grid.children[i].classList.toggle("sel",Number(grid.children[i].dataset.boss)===selBoss);
   var row=$("diffRow");
   for(var j=0;j<row.children.length;j++)
     row.children[j].classList.toggle("sel",Number(row.children[j].dataset.diff)===selDiff);
   var info=$("selInfo");
-  var d=DIFFS[selDiff];
-  if(selBoss<0){
-    info.textContent="🎲 ボスはランダム（10種類から）／ 難易度"+selDiff+"："+d.label;
+  if(selDiff===0){
+    info.textContent="🎲 難易度ランダム（1〜10のどれか／ボスもそれに合わせて決まるよ）";
   }else{
-    var b=BOSSES[selBoss];
-    info.textContent=b.icon+" "+b.name+"／ 難易度"+selDiff+"："+d.label+"　"+b.desc+" 弱点："+b.weak+"（2倍ダメージ）";
+    var d=DIFFS[selDiff],b=BOSSES[bossIdxForDiff(selDiff)];
+    info.textContent="難易度"+selDiff+"："+d.label+"　"+b.icon+" "+b.name+"　"+b.desc+
+      " 攻撃："+bossAtkList(b)+"。弱点："+b.weak+"（2倍ダメージ）";
   }
+  if(role==="guest")info.textContent+="　（ホストが選択中・自動で同期されます）";
   document.body.classList.toggle("guestrole",role==="guest");
   updateLobbyButtons();
-}
-function pickBossSel(i){
-  audio();
-  if(role!=="host")return;
-  selBoss=i;refreshSelectionUI();
-  send({t:"config",boss:selBoss,diff:selDiff});
 }
 function pickDiffSel(d){
   audio();
   if(role!=="host")return;
   selDiff=d;refreshSelectionUI();
-  send({t:"config",boss:selBoss,diff:selDiff});
+  send({t:"config",diff:selDiff});
 }
 function updateLobbyButtons(){
   var start=$("startBtn"),soloBtn=$("soloBtn");
@@ -1355,7 +1338,7 @@ function rayBoss(o,d){
    Same approach as the duel game: public MQTT-over-WebSocket brokers,
    every message published to all reachable brokers and de-duplicated
    by id, signed with the invite link's secret key. The host is
-   authoritative for the boss, both players' lives, down/revive and
+   authoritative for the boss, both players' lives and down state (no revive) and
    the win/lose result; the guest sends position + shots. */
 var foeId=null,roomCode="",roomSecret="";
 var peers={},claimAt=0;
@@ -1448,8 +1431,7 @@ function sendBossState(){
   send({t:"bossstate",seq:++boss.seq,round:round,
     x:r3(boss.pos.x),z:r3(boss.pos.z),yaw:r3(boss.yaw),
     hp:boss.hp,maxhp:boss.maxhp,phase:boss.phase,bst:boss.state,
-    hl:me.life,gl:foe.life,hdown:me.down,gdown:foe.down,
-    rev:revive.who,revt:Math.round(revive.t*100)/100});
+    hl:me.life,gl:foe.life,hdown:me.down,gdown:foe.down});
 }
 function lobbyError(t){$("lobbyErr").innerHTML=t?'<span class="err">'+t+"</span>":"";}
 function showLobbyPanels(){
@@ -1470,10 +1452,10 @@ function showFailure(msg){
 function showHostWait(){
   showLobbyPanels();
   if(foeId){
-    $("lobbyMsg").innerHTML="<b>あいてが来たよ！</b><br>ボスと難易度を選んで「ボス戦スタート！」を押してね。";
+    $("lobbyMsg").innerHTML="<b>あいてが来たよ！</b><br>難易度を選んで「ボス戦スタート！」を押してね。ボスは難易度ごとに決まるよ。";
     $("waitMsg").textContent="";
   }else{
-    $("lobbyMsg").innerHTML="<b>招待リンクを相手に送ってね</b><br>相手がリンクを開くと自動で入室するよ。待つ間にボスと難易度を選んでね。";
+    $("lobbyMsg").innerHTML="<b>招待リンクを相手に送ってね</b><br>相手がリンクを開くと自動で入室するよ。待つ間に難易度を選んでね。ボスは難易度ごとに決まるよ。";
     $("waitMsg").textContent="あいてを待っています…";
   }
   $("copyBtn").style.display="block";
@@ -1483,7 +1465,7 @@ function showHostWait(){
 function showGuestWait(){
   showLobbyPanels();
   $("lobbyMsg").innerHTML=foeId
-    ?"<b>つながった！</b><br>ホストがボスと難易度を選んでいます。スタートを待ってね。"
+    ?"<b>つながった！</b><br>ホストが難易度を選んでいます（ボスは難易度ごとに決まります）。スタートを待ってね。"
     :"<b>部屋に入ったよ！</b><br>ホストとつないでいます…";
   $("copyBtn").style.display="block";
   $("waitMsg").textContent="";
@@ -1517,7 +1499,7 @@ function onBrokerUp(){
   $("retryBtn").style.display="none";
   sendPresence();
   if(role==="guest"&&!foeId)send({t:"join",startedRound:guestStartedRound});
-  if(role==="host")send({t:"config",boss:selBoss,diff:selDiff});
+  if(role==="host")send({t:"config",diff:selDiff});
 }
 function onMqttMessage(payload){
   var d;try{d=JSON.parse(payload.toString());}catch(e){return;}
@@ -1547,7 +1529,7 @@ function startNet(){
 }
 function startMsg(){
   return {t:"start",round:round,stage:currentStage,weapon:weapon,
-    boss:curBossIdx,diff:curDiff,selBoss:selBoss,to:foeId,wins:wins,losses:losses};
+    boss:curBossIdx,diff:curDiff,selDiff:selDiff,to:foeId,wins:wins,losses:losses};
 }
 function netTick(){
   var now=Date.now();
@@ -1559,7 +1541,7 @@ function netTick(){
   for(var pid in peers)if(now-peers[pid].last>6500)delete peers[pid];
   netTickCount++;
   sendPresence();
-  if(role==="host"&&netTickCount%3===0)send({t:"config",boss:selBoss,diff:selDiff});
+  if(role==="host"&&netTickCount%3===0)send({t:"config",diff:selDiff});
   if(foeId&&netTickCount%4===0)send({t:"ping",ts:Date.now()});
   if(foeId&&lastFoeMsgAt&&now-lastFoeMsgAt>3500&&role==="guest")
     send({t:"join",startedRound:guestStartedRound});
@@ -1674,19 +1656,14 @@ function setupBoss(idx,diff){
   bossBlob.position.set(boss.pos.x,.04,boss.pos.z);
   updateBossBar();
 }
-var lastBossIdx=-1;
 function hostStartRound(){
   if(role!=="host")return;
   if(!foeId&&!solo)return;
   round++;
   pickStage();
   applyWeapon(Math.random()<.5?"gun":"spear");
-  var idx=selBoss;
-  if(idx<0){
-    do{idx=Math.floor(Math.random()*BOSSES.length);}while(BOSSES.length>1&&idx===lastBossIdx);
-  }
-  lastBossIdx=idx;
-  curBossIdx=idx;curDiff=selDiff;
+  curDiff=(selDiff===0)?(1+Math.floor(Math.random()*10)):selDiff;
+  curBossIdx=bossIdxForDiff(curDiff);
   endResult=null;endAcked=false;wantRematch=false;
   lastStartSentAt=Date.now();
   if(foeId)send(startMsg());
@@ -1755,7 +1732,7 @@ function endRound(win,reason){
     if(state!=="over")return;
     $("resultTitle").textContent=win?"🎉 たおした！":"まけ…";
     $("resultSub").textContent=cfg.icon+" "+cfg.name+"（難易度"+curDiff+"）／"+weaponLabel()+"／"+STAGES[currentStage].icon+" "+STAGES[currentStage].name+"　"+(reason||"");
-    $("rematchBtn").disabled=false;$("rematchBtn").textContent="もう一回たたかう";
+    $("rematchBtn").disabled=false;$("rematchBtn").textContent="同じ難易度でもう一回";
     $("result").style.display="block";
   },1600);
 }
@@ -1768,7 +1745,7 @@ function goLobbyBoth(){
   document.body.classList.remove("playing");document.body.classList.remove("inmatch");
   $("cross").style.display="none";
   if(role==="host")showHostWait();else showGuestWait();
-  setStatus(role==="host"?"ボスと難易度を選んでね":"ホストが選んでいます…");
+  setStatus(role==="host"?"難易度を選んでね":"ホストが選んでいます…");
 }
 
 /* ============ incoming messages ============ */
@@ -1789,15 +1766,15 @@ function onData(d){
       var isNew=(foeId!==d.from);
       foeId=d.from;lastFoeMsgAt=Date.now();foeChar.visible=true;foeStateSeq=-1;
       solo=false;
-      send({t:"welcome",to:d.from,state:state,round:round,boss:selBoss,diff:selDiff,wins:wins,losses:losses});
-      send({t:"config",boss:selBoss,diff:selDiff});
+      send({t:"welcome",to:d.from,state:state,round:round,diff:selDiff,wins:wins,losses:losses});
+      send({t:"config",diff:selDiff});
       if(isNew){
-        setStatus("あいてが来た！ボスを選んでスタート");
+        setStatus("あいてが来た！難易度を選んでスタート");
         if(state==="waiting"||state==="lobby"||state==="over"){
           if(state!=="over"){state="waiting";showHostWait();}
           else updateLobbyButtons();
         }
-        sRevive();
+        [659,880,1046].forEach(function(f,i){tone(f,f,.22,"sine",.14,i*.1);});
       }else if(d.startedRound!==round&&round>0&&(state==="countdown"||state==="playing")){
         lastStartSentAt=Date.now();
         send(startMsg());
@@ -1810,8 +1787,7 @@ function onData(d){
   if(d.t==="welcome"){
     if(role==="guest"&&d.to===myId&&!foeId){
       foeId=d.from;lastFoeMsgAt=Date.now();foeChar.visible=true;foeStateSeq=-1;
-      if(typeof d.boss==="number")selBoss=d.boss;
-      if(typeof d.diff==="number")selDiff=clamp(d.diff,1,10);
+      if(typeof d.diff==="number")selDiff=clamp(d.diff,0,10);
       if(guestStartedRound===0&&typeof d.wins==="number"){
         wins=d.wins;losses=d.losses||0;updateScore();
       }
@@ -1843,8 +1819,7 @@ function onData(d){
   if(d.t==="config"){
     if(role!=="guest")return;
     if(foeId&&d.from!==foeId)return;
-    if(typeof d.boss==="number")selBoss=d.boss;
-    if(typeof d.diff==="number")selDiff=clamp(d.diff,1,10);
+    if(typeof d.diff==="number")selDiff=clamp(d.diff,0,10);
     refreshSelectionUI();
     return;
   }
@@ -1856,10 +1831,9 @@ function onData(d){
     if(guestStartedRound===d.round&&(state==="countdown"||state==="playing"||state==="over"))return;
     if(typeof d.stage==="number")applyStage(d.stage);
     if(d.weapon)applyWeapon(d.weapon);
-    if(typeof d.selBoss==="number")selBoss=d.selBoss;
-    curBossIdx=clamp(d.boss||0,0,BOSSES.length-1);
     curDiff=clamp(d.diff||3,1,10);
-    selDiff=curDiff;
+    curBossIdx=bossIdxForDiff(curDiff);
+    selDiff=(typeof d.selDiff==="number")?clamp(d.selDiff,0,10):curDiff;
     if(typeof d.wins==="number"){wins=d.wins;losses=d.losses||0;updateScore();}
     round=d.round;guestStartedRound=d.round;wantRematch=false;endResult=null;
     beginCountdown();
@@ -1928,7 +1902,6 @@ function onData(d){
     boss.hp=d.hp;boss.maxhp=d.maxhp;boss.phase=d.phase;boss.state=d.bst;
     me.life=clamp(d.gl,0,MAXLIFE);me.down=!!d.gdown;
     foe.life=clamp(d.hl,0,MAXLIFE);foe.down=!!d.hdown;
-    revive.who=d.rev||null;revive.t=d.revt||0;
     updateBossBar();updateHearts();updateDownUI();
     return;
   }
@@ -2168,7 +2141,7 @@ function damageBoss(amount,crit,who,id,pos){
   sendBossState();
 }
 
-/* ============ player damage / down / revive (host authoritative) ============ */
+/* ============ player damage / down, no revive (host authoritative) ============ */
 function hurtMeEffects(big){
   myHitT=.4;shake=Math.min(shake+(big?1.1:.8),1.5);
   $("dmg").classList.add("flash");
@@ -2194,7 +2167,7 @@ function damagePlayer(who,amount,kind){
   if(isMe){me.life=Math.max(0,me.life-amount);if(me.life<=0)me.down=true;}
   else{foe.life=Math.max(0,foe.life-amount);if(foe.life<=0)foe.down=true;}
   var down=isMe?me.down:foe.down;
-  if(down){revive={who:who,t:0,need:2.5};sDown();}
+  if(down)sDown();
   updateHearts();updateDownUI();
   if(isMe)hurtMeEffects(amount>=2);else foeHurtEffects(amount>=2);
   if(foeId)send({t:"pdmg",who:who,life:isMe?me.life:foe.life,down:down,amount:amount,kind:kind||""});
@@ -2204,71 +2177,39 @@ function damagePlayer(who,amount,kind){
   }else if(me.down&&foe.down){
     endRound(false,"ふたりともダウンしてしまった…");
   }else if(down){
-    setStatus(isMe?"ダウン！あいてに助けてもらおう":"あいてがダウン！近くで助けよう");
+    /* no revive: the downed player spectates, the partner fights on alone */
+    setStatus(isMe?"ダウン！復活なし…観戦中":"あいてがダウン！ひとりで倒そう");
+    bigMsg(isMe?"ダウン…":"あいてがダウン！",
+      isMe?"復活なし。あいてを応援しよう！":"復活なし。ひとりで倒そう！",1800);
   }
   return true;
 }
 function applyPdmgVisual(d){
   var isMe=(d.who==="guest");
-  if(d.revived){
-    if(isMe){
-      me.life=d.life;me.down=false;
-      $("healflash").classList.add("flash");
-      setTimeout(function(){$("healflash").classList.remove("flash");},450);
-      burst(me.pos.clone().setY(1.3),0x7fe3cf,36,3,.8,.26);
-      setStatus("復活した！");
-    }else{
-      foe.life=d.life;foe.down=false;
-      burst(foe.pos.clone().setY(1.3),0x7fe3cf,36,3,.8,.26);
-      setStatus("あいてが復活した！");
+  if(isMe){
+    var wasDown=me.down;
+    me.life=clamp(d.life,0,MAXLIFE);me.down=!!d.down;
+    if(d.amount>0)hurtMeEffects(d.amount>=2);
+    if(me.down&&!wasDown){
+      sDown();
+      if(!foe.down){
+        setStatus("ダウン！復活なし…観戦中");
+        bigMsg("ダウン…","復活なし。あいてを応援しよう！",1800);
+      }
     }
-    sRevive();revive={who:null,t:0,need:2.5};
   }else{
-    if(isMe){
-      var wasDown=me.down;
-      me.life=clamp(d.life,0,MAXLIFE);me.down=!!d.down;
-      if(d.amount>0)hurtMeEffects(d.amount>=2);
-      if(me.down&&!wasDown)sDown();
-    }else{
-      var wasDown2=foe.down;
-      foe.life=clamp(d.life,0,MAXLIFE);foe.down=!!d.down;
-      if(d.amount>0)foeHurtEffects(d.amount>=2);
-      if(foe.down&&!wasDown2)sDown();
+    var wasDown2=foe.down;
+    foe.life=clamp(d.life,0,MAXLIFE);foe.down=!!d.down;
+    if(d.amount>0)foeHurtEffects(d.amount>=2);
+    if(foe.down&&!wasDown2){
+      sDown();
+      if(!me.down){
+        setStatus("あいてがダウン！ひとりで倒そう");
+        bigMsg("あいてがダウン！","復活なし。ひとりで倒そう！",1800);
+      }
     }
   }
   updateHearts();updateDownUI();
-}
-function updateReviveHost(dt){
-  if(role!=="host"||state!=="playing"||solo)return;
-  var downWho=me.down?"host":(foe.down?"guest":null);
-  if(!downWho){revive.who=null;revive.t=0;updateDownUI();return;}
-  revive.who=downWho;
-  var dist=Math.hypot(me.pos.x-foeNet.x,me.pos.z-foeNet.z);
-  if(dist<2.8){
-    revive.t+=dt;
-    if(revive.t>=revive.need){
-      if(downWho==="host"){me.life=3;me.down=false;}
-      else{foe.life=3;foe.down=false;}
-      invulnUntil[downWho]=performance.now()+2000;
-      revive={who:null,t:0,need:2.5};
-      sRevive();
-      if(downWho==="host"){
-        $("healflash").classList.add("flash");
-        setTimeout(function(){$("healflash").classList.remove("flash");},450);
-        burst(me.pos.clone().setY(1.3),0x7fe3cf,36,3,.8,.26);
-        setStatus("復活した！");
-      }else{
-        burst(foe.pos.clone().setY(1.3),0x7fe3cf,36,3,.8,.26);
-        setStatus("あいてが復活した！");
-      }
-      if(foeId)send({t:"pdmg",who:downWho,life:3,down:false,amount:0,revived:true});
-      updateHearts();updateDownUI();sendBossState();
-      return;
-    }
-  }else{
-    revive.t=Math.max(0,revive.t-dt*1.5);
-  }
-  updateDownUI();
 }
 
 /* ============ boss AI (host) + enemy projectiles / AoE ============ */
@@ -2826,7 +2767,7 @@ $("changeBtn").addEventListener("click",function(){
   else{
     send({t:"lobbyreq"});
     $("changeBtn").textContent="ホストに伝えています…";
-    setTimeout(function(){$("changeBtn").textContent="ボス・難易度を変える";},2000);
+    setTimeout(function(){$("changeBtn").textContent="難易度を変えて再戦（選択画面へ）";},2000);
   }
 });
 Array.prototype.forEach.call(document.querySelectorAll(".endOpenBtn"),function(btn){
@@ -2839,11 +2780,14 @@ $("confirmCancelBtn").addEventListener("click",function(){audio();closeConfirm()
 var previewIdx=-2,previewTimer=0;
 function ensurePreview(dt){
   if(state!=="waiting"&&state!=="lobby")return;
-  var want=selBoss;
+  var want=(selDiff===0)?-1:bossIdxForDiff(selDiff);
   if(want<0){
     previewTimer-=dt;
-    if(previewTimer<=0){previewTimer=2.6;want=previewIdx<0?0:(previewIdx+1)%BOSSES.length;}
-    else want=previewIdx<0?0:previewIdx;
+    if(previewTimer<=0){
+      previewTimer=2.6;
+      var curD=DIFF_BOSS.indexOf(previewIdx);
+      want=bossIdxForDiff(curD>=10?1:curD+1);
+    }else want=previewIdx<0?bossIdxForDiff(1):previewIdx;
   }
   if(want!==previewIdx||!boss.mesh){
     previewIdx=want;
@@ -2913,7 +2857,21 @@ function step(dt,now){
     if(firing)tryShoot(now);
   }
   /* camera */
-  if(inGame){
+  if(inGame&&me.down&&!solo&&!foe.down&&foeId&&state==="playing"){
+    /* spectate: no revive, so watch the partner fight from behind/above.
+       me.pos stays where I fell (the partner still sees my downed body). */
+    var back=6.5;
+    var desired=new THREE.Vector3(
+      foe.pos.x+Math.sin(foe.yaw)*back,3.4,foe.pos.z+Math.cos(foe.yaw)*back);
+    desired.x=clamp(desired.x,-ARENA-2,ARENA+2);
+    desired.z=clamp(desired.z,-ARENA-2,ARENA+2);
+    if(!specPos)specPos=camera.position.clone();
+    specPos.lerp(desired,clamp(dt*3.2,0,1));
+    camera.position.copy(specPos);
+    camera.lookAt(boss.pos.x,1.5,boss.pos.z);
+    if(shake>0)shake=Math.max(0,shake-dt*3.2);
+  }else if(inGame){
+    specPos=null;
     var eyeY=me.down?.72:EYE;
     var bob=moving?Math.abs(Math.sin(bobT))*.055:Math.sin(now*.0016)*.012;
     camera.position.set(me.pos.x,eyeY+bob,me.pos.z);
@@ -3005,7 +2963,6 @@ function step(dt,now){
   if(role==="host"){
     updateBossHost(dt,now);
     updateSpearsHost(dt);
-    updateReviveHost(dt);
   }else if(state==="playing"||state==="countdown"||state==="over"){
     /* guest: smooth toward the host's authoritative boss position */
     var k=clamp(dt*9,0,1);
@@ -3013,7 +2970,7 @@ function step(dt,now){
     boss.pos.z+=(boss.netZ-boss.pos.z)*k;
     boss.yaw=angleLerp(boss.yaw,boss.netYaw,k);
   }
-  if(boss.mesh&&boss.mesh.visible&&inGame&&boss.hp>0&&state==="playing"){
+  if(boss.mesh&&boss.mesh.visible&&inGame&&boss.hp>0&&state==="playing"&&!me.down){
     var cfg1=bossCfg();
     var odx=me.pos.x-boss.pos.x,odz=me.pos.z-boss.pos.z,od=Math.hypot(odx,odz);
     var omin=cfg1.radius+.5;
@@ -3117,7 +3074,7 @@ function animateBoss(dt,now){
 window.__bossTest={
   state:function(){
     return {state:state,role:role,solo:solo,round:round,wins:wins,losses:losses,
-      bossIdx:curBossIdx,diff:curDiff,selBoss:selBoss,selDiff:selDiff,
+      bossIdx:curBossIdx,diff:curDiff,selDiff:selDiff,
       bossHp:boss.hp,bossMaxhp:boss.maxhp,phase:boss.phase,bossState:boss.state,
       myLife:me.life,myDown:me.down,foeLife:foe.life,foeDown:foe.down,
       foeId:!!foeId,brokersUp:clients.filter(function(x){return x.up;}).length,
@@ -3153,7 +3110,7 @@ window.__bossTest={
     damagePlayer("host",amount||1,"test");
     return {life:me.life,down:me.down,state:state};
   },
-  bosses:BOSSES,diffs:DIFFS
+  bosses:BOSSES,diffs:DIFFS,diffBoss:DIFF_BOSS
 };
 
 /* ============ init ============ */
